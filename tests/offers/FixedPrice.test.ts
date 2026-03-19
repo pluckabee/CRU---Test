@@ -1,7 +1,7 @@
 import applyFixedPriceOffer from "../../src/offers/FixedPrice";
 import { DiscountType } from "../../src/types";
 
-describe("Fixed Price Offer: ", () => {
+describe("applyFixedPriceOffer: ", () => {
   test("should not overwrite existing offers", () => {
     const basketItem = {
       item: { itemId: "bakedBeans", price: 1.0 },

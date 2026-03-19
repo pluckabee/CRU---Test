@@ -1,7 +1,7 @@
 import applyBNGNFOffer from "../../src/offers/BNGNF";
 import { DiscountType } from "../../src/types";
 
-describe("BNGNF Offer: ", () => {
+describe("applyBNGNFOffer:", () => {
   test("should not overwrite existing offers", () => {
     const basketItem = {
       item: {

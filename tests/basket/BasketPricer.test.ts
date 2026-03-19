@@ -1,7 +1,8 @@
 import { basketPricer } from "../../src/basket/BasketPricer";
 import { DiscountType, Offer } from "../../src/types";
 
-describe("BasketPricer: Core: Simple ", () => {
+describe("BasketPricer", () => {
+describe("Core: Simple ", () => {
   const catalog = [
     { itemId: "bakedBeans", displayName: "Baked Beans", price: 1 },
     { itemId: "biscuits", displayName: "Biscuits", price: 3 },
@@ -135,7 +136,7 @@ describe("BasketPricer: Core: Simple ", () => {
   describe("Offers with invalid discount values: ", () => {});
 });
 
-describe("BasketPricer: Core Complex: ", () => {
+describe("Core Complex: ", () => {
   const catalog = [
     { itemId: "bakedBeans", displayName: "Baked Beans", price: 0.99 },
     { itemId: "biscuits", displayName: "Biscuits", price: 1.2 },
@@ -291,7 +292,7 @@ describe("BasketPricer: Core Complex: ", () => {
   describe("Offers with invalid discount values: ", () => {});
 });
 
-describe("BasketPricer: Edge Cases", () => {
+describe("Basic Edge", () => {
   const catalog = [
     { itemId: "bakedBeans", displayName: "Baked Beans", price: 0.99 },
     { itemId: "biscuits", displayName: "Biscuits", price: 1.2 },
@@ -353,4 +354,5 @@ describe("BasketPricer: Edge Cases", () => {
       expect(basket.total).toEqual(expectedOutput.total);
     });
   });
+});
 });

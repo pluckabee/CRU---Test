@@ -61,9 +61,13 @@ export function calculateSubtotal(basketItems: BasketItem[]): number {
  * @returns The highest discount available for the basket item.
  */
 export function getBestDiscount(applicableOffers: AppliedOffer[]): number {
-  return applicableOffers.sort(
-    (a, b) => (b.discount || 0) - (a.discount || 0),
-  )[0].discount;
+  if (!applicableOffers || applicableOffers.length === 0) return 0;
+  const best = applicableOffers.reduce((bestSoFar, current) => {
+    const bestVal = typeof bestSoFar.discount === "number" ? bestSoFar.discount : 0;
+    const currVal = typeof current.discount === "number" ? current.discount : 0;
+    return currVal > bestVal ? current : bestSoFar;
+  }, applicableOffers[0]);
+  return typeof best.discount === "number" ? best.discount : 0;
 }
 
 /**
