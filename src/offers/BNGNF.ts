@@ -1,6 +1,12 @@
 import type { BasketItem, BNGNFOffer, AppliedOffer } from "../types";
 import { addApplicableOffer } from "./_index";
 
+/**
+ * Applies a "Buy N Get N Free" (BNGNF) offer to a basket item.
+ * @param basketItem - The basket item to which the offer will be applied.
+ * @param offer - The BNGNF offer to be applied.
+ * @returns The updated basket item with the applied offer.
+ */
 export default function applyBNGNFOffer(
   basketItem: BasketItem,
   offer: BNGNFOffer,

@@ -19,7 +19,7 @@ export function basketPricer(
   logger?: Logger,
 ): Basket {
   const basketItems = applyOffers(
-    createBasketItems(items, catalog, logger),
+    createBasketItems(items, catalog),
     offers,
   );
   const subtotal = Math.round(calculateSubtotal(basketItems) * 100) / 100;

@@ -2,7 +2,9 @@ import {
   groupBasketItems,
   createBasketItems,
   calculateDiscount,
-} from "../src/basket/_index";
+  calculateSubtotal,
+  getBestDiscount,
+} from "../../src/basket/_index";
 
 describe("testing basket functions", () => {
   test("groupBasketItems - should group the items in the basket", () => {
@@ -43,6 +45,29 @@ describe("testing basket functions", () => {
     ];
 
     expect(createBasketItems(inputItems, catalog)).toEqual(expectedOutput);
+  });
+
+  test("createBasketItems - should not include items not in the catalog", () => {
+    const catalog = [{ itemId: "apple", price: 1.0 }];
+
+    const inputItems = [
+      { itemId: "apple" },
+      { itemId: "banana" },
+      { itemId: "apple" },
+    ];
+
+    const expectedOutput = [
+      {
+        item: {
+          itemId: "apple",
+          price: 1.0,
+        },
+        quantity: 2,
+      },
+    ];
+
+    expect(createBasketItems(inputItems, catalog)).toEqual(expectedOutput);
+  
   });
 
   describe("calculateDiscount - should calculate the best discount for each item", () => {
@@ -94,6 +119,41 @@ describe("testing basket functions", () => {
 
       const expectedDiscount = 0.7;
       expect(calculateDiscount(basketItems)).toEqual(expectedDiscount);
+    });
+  });
+
+  describe("calculateSubtotal - should calculate the subtotal for the basket items", () => {
+    test("should calculate the subtotal for the basket items", () => {
+      const basketItems = [
+        {
+          item: { itemId: "apple", price: 1.0 },
+          quantity: 2,
+        },
+        {
+          item: { itemId: "banana", price: 0.5 },
+          quantity: 1,
+        },
+      ];
+
+      const expectedSubtotal = 2.5;
+      expect(calculateSubtotal(basketItems)).toEqual(expectedSubtotal);
+    });
+  });
+
+  describe("getBestDiscount - should return the best discount for a basket item", () => {
+    test("should return the best discount for a basket item", () => {
+      const basketItem = {
+        item: { itemId: "apple", price: 1.0 },
+        quantity: 2,
+        price: 1.0,
+        applicableOffers: [
+          { itemId: "apple", discount: 0.5, type: "DefaultDiscount" },
+          { itemId: "apple", discount: 0.3, type: "DefaultDiscount" },
+        ],
+      };
+
+      const expectedBestDiscount = 0.5;
+      expect(getBestDiscount(basketItem.applicableOffers)).toEqual(expectedBestDiscount);
     });
   });
 });

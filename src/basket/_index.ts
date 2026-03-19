@@ -1,4 +1,4 @@
-import type { BasketItem, Catalog, Logger } from "../types";
+import type { AppliedOffer, BasketItem, Catalog, Logger } from "../types";
 
 /**
  * Groups items in the basket by their itemId and calculates the quantity for each item.
@@ -32,13 +32,11 @@ export function groupBasketItems(
 export function createBasketItems(
   items: { itemId: string }[],
   catalog: Catalog,
-  logger?: Logger
 ): BasketItem[] {
   const groupedItems = groupBasketItems(items);
   return groupedItems.map((groupedItem) => {
     const catalogItem = catalog.find((i) => i.itemId === groupedItem.itemId);
     if (!catalogItem) {
-      logger?.error(`Item ${groupedItem.itemId} not found in catalog`);
       return null;
     }
     return {
@@ -58,6 +56,17 @@ export function calculateSubtotal(basketItems: BasketItem[]): number {
 }
 
 /**
+ * Gets the best discount for a given basket item.
+ * @param applicableOffers - The basket item to evaluate.
+ * @returns The highest discount available for the basket item.
+ */
+export function getBestDiscount(applicableOffers: AppliedOffer[]): number {
+  return applicableOffers.sort(
+    (a, b) => (b.discount || 0) - (a.discount || 0),
+  )[0].discount;
+}
+
+/**
  * Calculates the total discount for the given basket items.
  * Each item's applicable offers are sorted to find the best discount, and the total discount is accumulated across all items.
  * @param basketItems - An array of BasketItem objects.
@@ -65,10 +74,10 @@ export function calculateSubtotal(basketItems: BasketItem[]): number {
  */
 export function calculateDiscount(basketItems: BasketItem[]): number {
   return basketItems.reduce((acc, basketItem) => {
-    const itemDiscount =
-      basketItem?.applicableOffers?.sort(
-        (a, b) => (b.discount || 0) - (a.discount || 0),
-      )[0]?.discount || 0;
+    if(!basketItem.applicableOffers || basketItem.applicableOffers.length === 0) {
+      return acc;
+    }
+    const itemDiscount = getBestDiscount(basketItem.applicableOffers);
     return acc + itemDiscount;
   }, 0);
 }
