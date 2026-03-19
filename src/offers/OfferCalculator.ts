@@ -30,15 +30,14 @@ export function applyOfferCalculator(
 
 export function applyOffers(
   items: BasketItem[],
-  offers: Offer[],
-  catalog: Catalog,
+  offers: Offer[]
 ): BasketItem[] {
   const basketItems = items.map((basketItem) => {
-    const offer = offers.find((o) => o.itemId === basketItem.item);
-    if (offer) {
-      return applyOfferCalculator(basketItem, offer);
-    }
-    return basketItem;
+    const matchingOffers = offers.filter((o) => o.itemId === basketItem.item);
+    return matchingOffers.reduce(
+      (item, offer) => applyOfferCalculator(item, offer),
+      basketItem,
+    );
   });
 
   return basketItems;

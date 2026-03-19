@@ -25,14 +25,15 @@ export function createBasketItems(
   return groupedItems.map((groupedItem) => {
     const catalogItem = catalog.find((i) => i.itemId === groupedItem.itemId);
     if (!catalogItem) {
-      throw new Error(`Item ${groupedItem.itemId} not found in catalog`);
+      console.error(new Error(`Item ${groupedItem.itemId} not found in catalog`))
+      return null;
     }
     return {
       item: groupedItem.itemId,
       quantity: groupedItem.quantity,
       price: catalogItem.price,
     };
-  });
+  }).filter((item): item is BasketItem => item !== null);
 }
 
 export function calculateSubtotal(basketItems: BasketItem[]): number {

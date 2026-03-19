@@ -1,4 +1,8 @@
-import { groupBasketItems, createBasketItems } from "../src/basket";
+import {
+  groupBasketItems,
+  createBasketItems,
+  calculateDiscount,
+} from "../src/basket";
 
 describe("testing basket functions", () => {
   test("groupBasketItems - should group the items in the basket", () => {
@@ -17,9 +21,9 @@ describe("testing basket functions", () => {
 
   test("createBasketItems - should create basket items with price and total", () => {
     const catalog = [
-        { itemId: "apple", price: 1.0 },
-        { itemId: "banana", price: 0.5 },
-      ];
+      { itemId: "apple", price: 1.0 },
+      { itemId: "banana", price: 0.5 },
+    ];
 
     const inputItems = [
       { itemId: "apple" },
@@ -34,5 +38,56 @@ describe("testing basket functions", () => {
 
     expect(createBasketItems(inputItems, catalog)).toEqual(expectedOutput);
   });
-});
 
+  describe("calculateDiscount - should calculate the best discount for each item", () => {
+    test("should calculate the discount for each item", () => {
+      const basketItems = [
+        {
+          item: "apple",
+          quantity: 2,
+          price: 1.0,
+          applicableOffers: [
+            { itemId: "apple", discount: 0.5, type: "DefaultDiscount" },
+          ],
+        },
+        {
+          item: "banana",
+          quantity: 1,
+          price: 0.5,
+          applicableOffers: [
+            { itemId: "banana", discount: 0.2, type: "DefaultDiscount" },
+          ],
+        },
+      ];
+
+      const expectedDiscount = 0.7;
+      expect(calculateDiscount(basketItems)).toEqual(expectedDiscount);
+    });
+
+    test("should calculate the best discount for each item", () => {
+      const basketItems = [
+        {
+          item: "apple",
+          quantity: 2,
+          price: 1.0,
+          applicableOffers: [
+            { itemId: "apple", discount: 0.5, type: "DefaultDiscount" },
+            { itemId: "apple", discount: 0.3, type: "DefaultDiscount" },
+          ],
+        },
+        {
+          item: "banana",
+          quantity: 1,
+          price: 0.5,
+          applicableOffers: [
+                        { itemId: "banana", discount: 0.1, type: "DefaultDiscount" },
+            { itemId: "banana", discount: 0.2, type: "DefaultDiscount" },
+          ],
+        },
+      ];
+
+      const expectedDiscount = 0.7;
+      expect(calculateDiscount(basketItems)).toEqual(expectedDiscount);
+    });
+  });
+});

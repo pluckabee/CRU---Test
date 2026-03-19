@@ -6,7 +6,8 @@ export function applyFixedPriceOffer(
   offer: Offer,
 ): BasketItem {
   if (offer.discount === null) {
-    throw new Error("Fixed price must be provided for FixedPrice offer");
+    console.error(new Error("Fixed price must be provided for FixedPrice offer"));
+    return basketItem;
   }
   const totalPrice = offer.discount * basketItem.quantity;
   const discountAmount = basketItem.price * basketItem.quantity - totalPrice;
