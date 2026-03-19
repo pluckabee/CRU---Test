@@ -1,0 +1,28 @@
+[
+    {
+        "description": "Buy one get one free on Baked Beans",
+        "type": "BNGNF",
+        "itemId": "1",
+        "buyQuantity": 1,
+        "getQuantity": 1
+    },
+    {
+        "description": "13% off Biscuits",
+        "type": "NPercentOff",
+        "itemId": "2",
+        "percentOff": 13
+    },
+    {
+        "description": "£1 off Toothpaste",
+        "type": "NOff",
+        "itemId": "3",
+        "amountOff": 100
+    },
+    {
+        "description": "Sardines 10p each",
+        "type": "FixedPrice",
+        "itemId": "3",
+        "fixedPrice": 10
+    }
+
+]

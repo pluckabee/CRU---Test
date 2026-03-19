@@ -1,4 +1,4 @@
-import type { BasketItem, Catalog, Logger } from "./types";
+import type { BasketItem, Catalog, Logger } from "../types";
 
 export function groupBasketItems(
   items: { itemId: string }[],
@@ -30,21 +30,20 @@ export function createBasketItems(
       return null;
     }
     return {
-      item: groupedItem.itemId,
+      item: catalogItem,
       quantity: groupedItem.quantity,
-      price: catalogItem.price,
     };
   }).filter((item): item is BasketItem => item !== null);
 }
 
 export function calculateSubtotal(basketItems: BasketItem[]): number {
-  return basketItems.reduce((acc, item) => acc + item.price * item.quantity, 0);
+  return basketItems.reduce((acc, basketItem) => acc + basketItem.item.price * basketItem.quantity, 0);
 }
 
 export function calculateDiscount(basketItems: BasketItem[]): number {
-  return basketItems.reduce((acc, item) => {
+  return basketItems.reduce((acc, basketItem) => {
     const itemDiscount =
-      item?.applicableOffers?.sort(
+      basketItem?.applicableOffers?.sort(
         (a, b) => (b.discount || 0) - (a.discount || 0),
       )[0]?.discount || 0;
     return acc + itemDiscount;

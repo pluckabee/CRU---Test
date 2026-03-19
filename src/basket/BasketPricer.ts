@@ -1,9 +1,8 @@
-import { log } from 'node:console';
-import { createBasketItems } from './basket';
-import { calculateSubtotal, calculateDiscount, calculateTotal } from './basket';
-import { applyOffers } from './offers/OfferCalculator';
+import { createBasketItems } from './_index';
+import { calculateSubtotal, calculateDiscount, calculateTotal } from './_index';
+import { applyOffers } from '../offers/OfferCalculator';
 
-import type { Basket, Catalog, Item, Offer, Logger } from './types';
+import type { Basket, Catalog, Item, Offer, Logger } from '../types';
 
 export function basketPricer(items: Item[], catalog: Catalog, offers: Offer[], logger?: Logger): Basket {
     const basketItems = applyOffers(createBasketItems(items, catalog, logger), offers);

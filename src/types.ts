@@ -13,8 +13,7 @@ export type Item = {
     itemId: string, // Must be unique
 }
 
-export type CatalogItem = {
-    itemId: string, // Must be unique
+export interface CatalogItem extends Item {
     displayName?: string,
     price: number
 }
@@ -27,9 +26,8 @@ export type Offer = {
 }
 
 export type BasketItem = {
-    item: string,
+    item: CatalogItem,
     quantity: number,
-    price: number,
     applicableOffers?: AppliedOffer[],
 }
 

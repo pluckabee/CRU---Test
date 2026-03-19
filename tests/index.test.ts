@@ -1,4 +1,4 @@
-import { basketPricer } from "../src/index";
+import { basketPricer } from "../src/basket/BasketPricer";
 import { DiscountType, Offer } from "../src/types";
 
 describe("BasketPricer: Core: ", () => {

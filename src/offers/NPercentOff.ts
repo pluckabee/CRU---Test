@@ -1,14 +1,14 @@
-import type { BasketItem, NPercentOffOffer } from "../types";
-import { DiscountType } from "../types";
+import { log } from "node:console";
+import type { BasketItem, Logger, NPercentOffOffer } from "../types";
 import { addApplicableOffer } from "./_index";
 
-export function applyNPercentOffOffer(
+export default function applyNPercentOffOffer(
   basketItem: BasketItem,
-  offer: NPercentOffOffer,
+  offer: NPercentOffOffer
 ): BasketItem {
-
-  const discountAmount =
-    (offer.percentOff / 100) * basketItem.price * basketItem.quantity;
+  const perItemDiscount = (offer.percentOff / 100) * basketItem.item.price;
+  const roundedPerItemDiscount = Math.round(perItemDiscount * 100) / 100;
+  const discountAmount = roundedPerItemDiscount * basketItem.quantity;
 
   const applicableOffer = {
     itemId: offer.itemId,

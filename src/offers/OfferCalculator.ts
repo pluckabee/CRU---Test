@@ -8,10 +8,10 @@ import type {
 } from "../types";
 import { DiscountType } from "../types";
 
-import { applyBNGNFOffer } from "./BNGNF";
-import { applyNPercentOffOffer } from "./NPercentOff";
-import { applyFixedPriceOffer } from "./FixedPrice";
-import { applyDefaultOffer } from "./DefaultOffer";
+import applyBNGNFOffer from "./BNGNF";
+import applyNPercentOffOffer from "./NPercentOff";
+import applyFixedPriceOffer from "./FixedPrice";
+import applyDefaultOffer from "./DefaultOffer";
 
 export function applyOfferCalculator(
   basketItem: BasketItem,
@@ -31,10 +31,10 @@ export function applyOfferCalculator(
 
 export function applyOffers(
   items: BasketItem[],
-  offers: Offer[]
+  offers: Offer[],
 ): BasketItem[] {
   const basketItems = items.map((basketItem) => {
-    const matchingOffers = offers.filter((o) => o.itemId === basketItem.item);
+    const matchingOffers = offers.filter((o) => o.itemId === basketItem.item.itemId);
     return matchingOffers.reduce(
       (item, offer) => applyOfferCalculator(item, offer),
       basketItem,

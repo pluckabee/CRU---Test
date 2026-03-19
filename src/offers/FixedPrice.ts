@@ -1,13 +1,13 @@
 import type { BasketItem, FixedPriceOffer, Offer } from "../types";
 import { addApplicableOffer } from "./_index";
 
-export function applyFixedPriceOffer(
+export default function applyFixedPriceOffer(
   basketItem: BasketItem,
   offer: FixedPriceOffer,
 ): BasketItem {
 
   const totalPrice = offer.fixedPrice * basketItem.quantity;
-  const discountAmount = basketItem.price * basketItem.quantity - totalPrice;
+  const discountAmount = basketItem.item.price * basketItem.quantity - totalPrice;
 
   const applicableOffer = {
     itemId: offer.itemId,

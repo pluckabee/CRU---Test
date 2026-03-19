@@ -1,0 +1,32 @@
+[
+    {
+        "id": "1",
+      "name": "Baked Beans",
+        "price": 99
+    },
+    {
+        "id": "2",
+      "name": "Biscuits",
+        "price": 120
+    },
+    {
+      "id": "3",    
+      "name": "Sardines",
+        "price": 189
+    }, 
+    {
+      "id": "4",
+      "name": "Shampoo",
+        "price": 499
+    },
+    {
+      "id": "5",
+      "name": "Chocolate",
+        "price": 75
+    }, 
+    {
+      "id": "6",
+      "name": "Toothpaste",
+        "price": 250
+    }
+]

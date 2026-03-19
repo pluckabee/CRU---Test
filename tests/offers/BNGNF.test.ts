@@ -1,14 +1,23 @@
-import { applyBNGNFOffer } from "../../src/offers/BNGNF";
+import applyBNGNFOffer from "../../src/offers/BNGNF";
 import { DiscountType } from "../../src/types";
 
 describe("BNGNF Offer: ", () => {
-  test("should add the BNGNF offer to the basket item", () => {
+  test("should not overwrite existing offers", () => {
     const basketItem = {
-      item: "bakedBeans",
-      quantity: 5,
-      price: 0.99,
-      applicableOffers: [],
+      item: {
+        itemId: "bakedBeans",
+        price: 0.99,
+      },
+      quantity: 2,
+      applicableOffers: [
+        {
+          itemId: "bakedBeans",
+          type: "NPercentOff",
+          discount: 0.25,
+        },
+      ],
     };
+
     const offer = {
       itemId: "bakedBeans",
       type: "BNGNF" as DiscountType.BNGNF,
@@ -19,16 +28,26 @@ describe("BNGNF Offer: ", () => {
 
     const appliedOffer = applyBNGNFOffer(basketItem, offer);
 
-    expect(appliedOffer?.applicableOffers).toHaveLength(1);
-    expect(appliedOffer?.applicableOffers?.[0].type).toBe(DiscountType.BNGNF);
-    expect(appliedOffer?.applicableOffers?.[0].discount).toBe(1.98);
+    expect(appliedOffer.applicableOffers).toHaveLength(2);
+    expect(appliedOffer.applicableOffers).toContainEqual({
+      itemId: "bakedBeans",
+      type: "NPercentOff",
+      discount: 0.25,
+    });
+    expect(appliedOffer.applicableOffers).toContainEqual({
+      itemId: "bakedBeans",
+      type: "BNGNF",
+      discount: 0.99,
+    });
   });
 
   test("should add only one BNGNF offer to the basket item", () => {
     const basketItem = {
-      item: "bakedBeans",
+      item: {
+        itemId: "bakedBeans",
+        price: 0.99,
+      },
       quantity: 2,
-      price: 0.99,
       applicableOffers: [],
     };
     const offer = {
@@ -46,12 +65,37 @@ describe("BNGNF Offer: ", () => {
       expectedDiscountAmount,
     );
   });
-
-  test("should not add the BNGNF offer if the quantity is insufficient", () => {
+  test("should add multiple BNGNF offers to the basket items when applicable", () => {
     const basketItem = {
-      item: "bakedBeans",
+      item: {
+        itemId: "bakedBeans",
+        price: 0.99,
+      },
+      quantity: 5,
+      applicableOffers: [],
+    };
+    const offer = {
+      itemId: "bakedBeans",
+      type: "BNGNF" as DiscountType.BNGNF,
+      discount: null,
+      buyQuantity: 1,
+      getQuantity: 1,
+    };
+
+    const appliedOffer = applyBNGNFOffer(basketItem, offer);
+
+    expect(appliedOffer?.applicableOffers).toHaveLength(1);
+    expect(appliedOffer?.applicableOffers?.[0].type).toBe(DiscountType.BNGNF);
+    expect(appliedOffer?.applicableOffers?.[0].discount).toBe(1.98);
+  });
+
+  test("should not add the BNGNF offer if buy quantity is not reached", () => {
+    const basketItem = {
+      item: {
+        itemId: "bakedBeans",
+        price: 0.99,
+      },
       quantity: 1,
-      price: 0.99,
     };
     const offer = {
       itemId: "bakedBeans",
@@ -60,16 +104,17 @@ describe("BNGNF Offer: ", () => {
       buyQuantity: 2,
       getQuantity: 1,
     };
-    const expectedDiscountAmount = 0;
     const appliedOffer = applyBNGNFOffer(basketItem, offer);
     expect(appliedOffer.applicableOffers).toBeUndefined();
   });
 
-  test("should not add a discount if the quantity is insufficient", () => {
+  test("should not add a discount if the quantity is not exceeded", () => {
     const basketItem = {
-      item: "bakedBeans",
+      item: {
+        itemId: "bakedBeans",
+        price: 0.99,
+      },
       quantity: 1,
-      price: 0.99,
     };
     const offer = {
       itemId: "bakedBeans",

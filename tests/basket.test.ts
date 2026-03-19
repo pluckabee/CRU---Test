@@ -2,7 +2,7 @@ import {
   groupBasketItems,
   createBasketItems,
   calculateDiscount,
-} from "../src/basket";
+} from "../src/basket/_index";
 
 describe("testing basket functions", () => {
   test("groupBasketItems - should group the items in the basket", () => {
@@ -32,8 +32,14 @@ describe("testing basket functions", () => {
     ];
 
     const expectedOutput = [
-      { item: "apple", quantity: 2, price: 1.0 },
-      { item: "banana", quantity: 1, price: 0.5 },
+      {
+        item: {
+          itemId: "apple",
+          price: 1.0,
+        },
+        quantity: 2,
+      },
+      { item: { itemId: "banana", price: 0.5 }, quantity: 1 },
     ];
 
     expect(createBasketItems(inputItems, catalog)).toEqual(expectedOutput);
@@ -43,7 +49,7 @@ describe("testing basket functions", () => {
     test("should calculate the discount for each item", () => {
       const basketItems = [
         {
-          item: "apple",
+          item: { itemId: "apple", price: 1.0 },
           quantity: 2,
           price: 1.0,
           applicableOffers: [
@@ -51,7 +57,7 @@ describe("testing basket functions", () => {
           ],
         },
         {
-          item: "banana",
+          item: { itemId: "banana", price: 0.5 },
           quantity: 1,
           price: 0.5,
           applicableOffers: [
@@ -67,7 +73,7 @@ describe("testing basket functions", () => {
     test("should calculate the best discount for each item", () => {
       const basketItems = [
         {
-          item: "apple",
+          item: { itemId: "apple", price: 1.0 },
           quantity: 2,
           price: 1.0,
           applicableOffers: [
@@ -76,11 +82,11 @@ describe("testing basket functions", () => {
           ],
         },
         {
-          item: "banana",
+          item: { itemId: "banana", price: 0.5 },
           quantity: 1,
           price: 0.5,
           applicableOffers: [
-                        { itemId: "banana", discount: 0.1, type: "DefaultDiscount" },
+            { itemId: "banana", discount: 0.1, type: "DefaultDiscount" },
             { itemId: "banana", discount: 0.2, type: "DefaultDiscount" },
           ],
         },
