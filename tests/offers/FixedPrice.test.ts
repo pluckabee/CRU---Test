@@ -31,11 +31,11 @@ describe("Fixed Price Offer: ", () => {
       type: "NPercentOff",
       discount: 0.25,
     });
-    expect(appliedOffer.applicableOffers).toContainEqual({
+    expect(appliedOffer.applicableOffers).toContainEqual(expect.objectContaining({
       itemId: "bakedBeans",
       type: "FixedPrice",
       discount: 0.5,
-    });
+    }));
   });
 
   test("should add the Fixed Price offer to the basket item", () => {

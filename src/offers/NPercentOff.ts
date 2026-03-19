@@ -11,8 +11,7 @@ export default function applyNPercentOffOffer(
   const discountAmount = roundedPerItemDiscount * basketItem.quantity;
 
   const applicableOffer = {
-    itemId: offer.itemId,
-    type: offer.type,
+    ...offer,
     discount: discountAmount,
   };
 

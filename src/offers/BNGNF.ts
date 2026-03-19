@@ -19,8 +19,7 @@ export default function applyBNGNFOffer(
   const discountAmount = discountItems * basketItem.item.price;
 
   const applicableOffer: AppliedOffer = {
-    itemId: offer.itemId,
-    type: offer.type,
+    ...offer,
     discount: discountAmount,
   };
 

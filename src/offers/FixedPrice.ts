@@ -10,8 +10,7 @@ export default function applyFixedPriceOffer(
   const discountAmount = basketItem.item.price * basketItem.quantity - totalPrice;
 
   const applicableOffer = {
-    itemId: offer.itemId,
-    type: offer.type,
+    ...offer,
     discount: discountAmount,
   };
 

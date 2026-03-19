@@ -24,16 +24,17 @@ describe("applyNPercentOff:", () => {
     const appliedOffer = applyNPercentOff(basketItem, offer);
 
     expect(appliedOffer.applicableOffers).toHaveLength(2);
-    expect(appliedOffer.applicableOffers).toContainEqual({
+    expect(appliedOffer.applicableOffers).toContainEqual(
+        expect.objectContaining({
       itemId: "bakedBeans",
       type: "BNGNF",
       discount: 0.99,
-    });
-    expect(appliedOffer.applicableOffers).toContainEqual({
+    }));
+    expect(appliedOffer.applicableOffers).toContainEqual(expect.objectContaining({
       itemId: "bakedBeans",
       type: "NPercentOff" as DiscountType.NPercentOff,
       discount: 0.1,
-    });
+    }));
   });
 
   test("should apply the NPercentOff offer once", () => {
@@ -58,7 +59,7 @@ describe("applyNPercentOff:", () => {
     };
 
     expect(applyNPercentOff(basketItem, offer).applicableOffers).toContainEqual(
-      expectedOutput,
+      expect.objectContaining(expectedOutput),
     );
   });
   test("should apply the NPercentOff offer multiple times", () => {
@@ -79,7 +80,7 @@ describe("applyNPercentOff:", () => {
       discount: 0.5,
     };
     expect(applyNPercentOff(basketItem, offer).applicableOffers).toContainEqual(
-      expectedOutput,
+      expect.objectContaining(expectedOutput),
     );
   });
 });

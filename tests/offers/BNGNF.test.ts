@@ -29,16 +29,20 @@ describe("BNGNF Offer: ", () => {
     const appliedOffer = applyBNGNFOffer(basketItem, offer);
 
     expect(appliedOffer.applicableOffers).toHaveLength(2);
-    expect(appliedOffer.applicableOffers).toContainEqual({
-      itemId: "bakedBeans",
-      type: "NPercentOff",
-      discount: 0.25,
-    });
-    expect(appliedOffer.applicableOffers).toContainEqual({
-      itemId: "bakedBeans",
-      type: "BNGNF",
-      discount: 0.99,
-    });
+    expect(appliedOffer.applicableOffers).toContainEqual(
+      expect.objectContaining({
+        itemId: "bakedBeans",
+        type: "NPercentOff",
+        discount: 0.25,
+      }),
+    );
+    expect(appliedOffer.applicableOffers).toContainEqual(
+      expect.objectContaining({
+        itemId: "bakedBeans",
+        type: "BNGNF",
+        discount: 0.99,
+      }),
+    );
   });
 
   test("should add only one BNGNF offer to the basket item", () => {

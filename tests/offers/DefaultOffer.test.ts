@@ -55,7 +55,7 @@ describe("applyDefaultOffer:", () => {
 
     expect(
       applyDefaultOffer(basketItem, offer).applicableOffers,
-    ).toContainEqual(offer);
+    ).toContainEqual(expect.objectContaining(offer));
   });
   test("should apply the default offer multiple times", () => {
     const basketItem = {
@@ -79,7 +79,7 @@ describe("applyDefaultOffer:", () => {
     };
     expect(
       applyDefaultOffer(basketItem, offer).applicableOffers,
-    ).toContainEqual(expectedOutput);
+    ).toContainEqual(expect.objectContaining(expectedOutput));
   });
   test("should not apply discount if discount exceeds price", () => {
     const basketItem = {
