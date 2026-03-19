@@ -1,15 +1,15 @@
-import type { BasketItem, Offer } from "../types";
+import type { BasketItem, AppliedOffer, DefaultOffer } from "../types";
 import { addApplicableOffer } from "./_index";
 
 export function applyDefaultOffer(
   basketItem: BasketItem,
-  offer: Offer,
+  offer: DefaultOffer,
 ): BasketItem {
   if (offer.discount === null) {
     return basketItem;
   }
   const discountAmount = offer.discount * basketItem.quantity;
-  const applicableOffer: Offer = {
+  const applicableOffer: AppliedOffer = {
     ...offer,
     discount: discountAmount,
   };

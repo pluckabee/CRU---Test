@@ -21,6 +21,7 @@ describe("BNGNF Offer: ", () => {
 
     expect(appliedOffer?.applicableOffers).toHaveLength(1);
     expect(appliedOffer?.applicableOffers?.[0].type).toBe(DiscountType.BNGNF);
+    expect(appliedOffer?.applicableOffers?.[0].discount).toBe(1.98);
   });
 
   test("should add only one BNGNF offer to the basket item", () => {

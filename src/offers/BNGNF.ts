@@ -1,5 +1,4 @@
-import type { BasketItem, BNGNFOffer, Catalog, Offer } from "../types";
-import { DiscountType } from "../types";
+import type { BasketItem, BNGNFOffer, AppliedOffer } from "../types";
 import { addApplicableOffer } from "./_index";
 
 export function applyBNGNFOffer(
@@ -19,7 +18,7 @@ export function applyBNGNFOffer(
   const discountItems = basketItem.quantity - payableItems;
   const discountAmount = discountItems * basketItem.price;
 
-  const applicableOffer: Offer = {
+  const applicableOffer: AppliedOffer = {
     itemId: offer.itemId,
     type: offer.type,
     discount: discountAmount,

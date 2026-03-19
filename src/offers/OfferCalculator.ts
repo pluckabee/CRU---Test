@@ -3,7 +3,8 @@ import type {
   BNGNFOffer,
   NPercentOffOffer,
   Offer,
-  Catalog,
+  FixedPriceOffer,
+  DefaultOffer,
 } from "../types";
 import { DiscountType } from "../types";
 
@@ -22,9 +23,9 @@ export function applyOfferCalculator(
     case DiscountType.NPercentOff:
       return applyNPercentOffOffer(basketItem, offer as NPercentOffOffer);
     case DiscountType.FixedPrice:
-      return applyFixedPriceOffer(basketItem, offer);
+      return applyFixedPriceOffer(basketItem, offer as FixedPriceOffer);
     default:
-      return applyDefaultOffer(basketItem, offer);
+      return applyDefaultOffer(basketItem, offer as DefaultOffer);
   }
 }
 

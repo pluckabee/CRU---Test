@@ -20,20 +20,27 @@ export type Catalog = CatalogItem[];
 export type Offer = {
     itemId: string,
     type: DiscountType | string,
-    discount: number| null
 }
 
 export type BasketItem = {
     item: string,
     quantity: number,
     price: number,
-    applicableOffers?: Offer[],
+    applicableOffers?: AppliedOffer[],
 }
 
 export type Basket = {
     items: BasketItem[],
     total: number,
     subtotal: number,
+    discount: number
+}
+
+export interface AppliedOffer extends Offer {
+    discount: number
+}
+
+export interface DefaultOffer extends Offer {
     discount: number
 }
 

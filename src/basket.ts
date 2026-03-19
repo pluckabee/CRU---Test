@@ -20,12 +20,13 @@ export function groupBasketItems(
 export function createBasketItems(
   items: { itemId: string }[],
   catalog: Catalog,
+  logger?: { log: (message: string) => void; error: (message: string) => void }
 ): BasketItem[] {
   const groupedItems = groupBasketItems(items);
   return groupedItems.map((groupedItem) => {
     const catalogItem = catalog.find((i) => i.itemId === groupedItem.itemId);
     if (!catalogItem) {
-      console.error(new Error(`Item ${groupedItem.itemId} not found in catalog`))
+      logger?.error(`Item ${groupedItem.itemId} not found in catalog`);
       return null;
     }
     return {

@@ -1,8 +1,8 @@
-import type { BasketItem, Offer } from "../types";
+import type { AppliedOffer, BasketItem, Offer } from "../types";
 
 export function addApplicableOffer(
   basketItem: BasketItem,
-  offer: Offer,
+  offer: AppliedOffer,
 ): BasketItem {
   return {
     ...basketItem,
