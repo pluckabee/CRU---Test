@@ -1,4 +1,8 @@
-//Data Models
+export interface Logger { 
+    log: (message: string) => void;
+    error: (message: string) => void;
+}
+
 export enum DiscountType {
     BNGNF = "BNGNF",
     NPercentOff = "NPercentOff",

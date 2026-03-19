@@ -1,4 +1,4 @@
-import type { BasketItem, Catalog } from "./types";
+import type { BasketItem, Catalog, Logger } from "./types";
 
 export function groupBasketItems(
   items: { itemId: string }[],
@@ -20,7 +20,7 @@ export function groupBasketItems(
 export function createBasketItems(
   items: { itemId: string }[],
   catalog: Catalog,
-  logger?: { log: (message: string) => void; error: (message: string) => void }
+  logger?: Logger
 ): BasketItem[] {
   const groupedItems = groupBasketItems(items);
   return groupedItems.map((groupedItem) => {

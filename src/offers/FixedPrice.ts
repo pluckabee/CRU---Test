@@ -4,7 +4,6 @@ import { addApplicableOffer } from "./_index";
 export function applyFixedPriceOffer(
   basketItem: BasketItem,
   offer: FixedPriceOffer,
-  logger?: { log: (message: string) => void; error: (message: string) => void }
 ): BasketItem {
 
   const totalPrice = offer.fixedPrice * basketItem.quantity;
