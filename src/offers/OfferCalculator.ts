@@ -43,3 +43,9 @@ export function applyOffers(
 
   return basketItems;
 }
+
+export default class OfferCalculator {
+  public applyOffers(items: BasketItem[], offers: Offer[]): BasketItem[] {
+    return applyOffers(items, offers);
+  }
+}

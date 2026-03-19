@@ -16,7 +16,11 @@ Included in the basket is an items array which lists items as groups with the ap
 
 The basketPricer component will apply the more favourable discount if there are multiple
 
-# Offers
+# Offer Calculator
+The library comes with a supplied offer calculator with some base offers. If a consumer has more complex offer needs they can supply their own offer calculator
+
+Each offer type has its own file and method in the offers folder which is pulled into the Offer calculator switch statement
+
 BNGNF - Buy N get N Free
 Can be used for your basic BOGOF offer or more complex amounts of items
 
@@ -34,5 +38,3 @@ This allows non complex offers to be added without having to add new offer rules
 offer calculators are functional and can be imported separately to allow for more flexibility for the user
 
 The separate item list allows for the items and their discounts to be listed individually 
-
-createBasketItems allows you to create and show a basket without the offers applied. 
