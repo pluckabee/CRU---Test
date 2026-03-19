@@ -1,6 +1,6 @@
 import { createBasketItems } from './basket';
 import { calculateSubtotal, calculateDiscount, calculateTotal } from './basket';
-import { applyOffers } from './offers';
+import { applyOffers } from './offers/OfferCalculator';
 
 import type { Basket, Catalog, Item, Offer } from './types';
 

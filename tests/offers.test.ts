@@ -1,3 +1,0 @@
-describe("testing offer functions", () => {
-
-});

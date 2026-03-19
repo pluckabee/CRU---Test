@@ -2,7 +2,6 @@
 export enum DiscountType {
     BNGNF = "BNGNF",
     NPercentOff = "NPercentOff",
-    NOff = "NOff",
     FixedPrice = "FixedPrice"
 }
 
@@ -20,15 +19,15 @@ export type Catalog = CatalogItem[];
 
 export type Offer = {
     itemId: string,
-    type: DiscountType,
+    type: DiscountType | string,
+    discount: number| null
 }
 
 export type BasketItem = {
     item: string,
     quantity: number,
-    price: number
-    discount: number
-    total: number
+    price: number,
+    applicableOffers?: Offer[],
 }
 
 export type Basket = {
@@ -45,10 +44,6 @@ export interface BNGNFOffer extends Offer {
 
 export interface NPercentOffOffer extends Offer {
     percentOff: number
-}
-
-export interface NOffOffer extends Offer {
-    amountOff: number
 }
 
 export interface FixedPriceOffer extends Offer {
