@@ -1,4 +1,5 @@
 import applyDefaultOffer from "../../src/offers/DefaultOffer";
+import { DefaultOffer } from "../../src/types";
 
 describe("applyDefaultOffer:", () => {
   test("should not overwrite existing offers", () => {
@@ -100,4 +101,45 @@ describe("applyDefaultOffer:", () => {
       applyDefaultOffer(basketItem, offer).applicableOffers,
     ).toBeUndefined();
   });
+
+  test("should not apply discount if quantity is less than buy quantity", () => {
+    const basketItem = {
+      item: {
+        itemId: "bakedBeans",
+        price: 0.99,
+      },
+      quantity: 1,
+    };
+
+    const offer = {
+      itemId: "bakedBeans",
+      type: "DefaultDiscount",
+      discount: 0.1,
+      buyQuantity: 2,
+    };
+
+    expect(
+      applyDefaultOffer(basketItem, offer).applicableOffers,
+    ).toBeUndefined(); 
+    });
+
+    test("handles missing discount value gracefully", () => {
+      const basketItem = {
+        item: {
+          itemId: "bakedBeans",
+          price: 0.99,
+        },
+        quantity: 1,
+      };
+
+      const offer = {
+        itemId: "bakedBeans",
+        type: "DefaultDiscount",
+        discount: null,
+      };
+
+      const appliedOffer = applyDefaultOffer(basketItem, offer as unknown as DefaultOffer);
+
+      expect(appliedOffer.applicableOffers).toBeUndefined();
+    }); 
 });

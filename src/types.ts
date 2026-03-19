@@ -44,6 +44,7 @@ export interface AppliedOffer extends Offer {
 
 export interface DefaultOffer extends Offer {
     discount: number
+    buyQuantity?: number
 }
 
 export interface BNGNFOffer extends Offer {

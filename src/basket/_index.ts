@@ -1,5 +1,10 @@
 import type { BasketItem, Catalog, Logger } from "../types";
 
+/**
+ * Groups items in the basket by their itemId and calculates the quantity for each item.
+ * @param items - An array of items in the basket.
+ * @returns An array of objects containing itemId and quantity for each unique item.
+ */
 export function groupBasketItems(
   items: { itemId: string }[],
 ): { itemId: string; quantity: number }[] {
@@ -17,6 +22,13 @@ export function groupBasketItems(
   );
 }
 
+/**
+ * Creates basket items from the given items and catalog. Validates that each item exists in the catalog and logs an error if it doesn't.
+ * @param items - An array of items in the basket.
+ * @param catalog - The catalog containing item details.
+ * @param logger - Optional logger for logging errors.
+ * @returns An array of BasketItem objects.
+ */
 export function createBasketItems(
   items: { itemId: string }[],
   catalog: Catalog,
@@ -36,10 +48,21 @@ export function createBasketItems(
   }).filter((item): item is BasketItem => item !== null);
 }
 
+/**
+ * Calculates the subtotal for the given basket items.
+ * @param basketItems - An array of BasketItem objects.
+ * @returns The subtotal amount.
+ */
 export function calculateSubtotal(basketItems: BasketItem[]): number {
   return basketItems.reduce((acc, basketItem) => acc + basketItem.item.price * basketItem.quantity, 0);
 }
 
+/**
+ * Calculates the total discount for the given basket items.
+ * Each item's applicable offers are sorted to find the best discount, and the total discount is accumulated across all items.
+ * @param basketItems - An array of BasketItem objects.
+ * @returns The total discount amount.
+ */
 export function calculateDiscount(basketItems: BasketItem[]): number {
   return basketItems.reduce((acc, basketItem) => {
     const itemDiscount =
@@ -50,6 +73,12 @@ export function calculateDiscount(basketItems: BasketItem[]): number {
   }, 0);
 }
 
+/**
+ * Calculates the total amount for the given subtotal and discount.
+ * @param subtotal - The subtotal amount.
+ * @param discount - The total discount amount.
+ * @returns The total amount after applying the discount.
+ */
 export function calculateTotal(subtotal: number, discount: number): number {
   return subtotal - discount;
 }
